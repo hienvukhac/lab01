@@ -1,8 +1,7 @@
 using UnityEngine;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class PatrolAuto : MonoBehaviour
 {
-    [Header("Cấu hình di chuyển")]
     [SerializeField] private float walkDistance = 2f;
     [SerializeField] private float _speed = 2f;
 
@@ -13,6 +12,8 @@ public class NewMonoBehaviourScript : MonoBehaviour
     private Rigidbody2D rg;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
+
+    PlayerController player;
 
     [SerializeField] private bool isAttacking = false;
     void Start()
@@ -27,7 +28,6 @@ public class NewMonoBehaviourScript : MonoBehaviour
         currentTarget = rightPoint;
     }
 
-    // Update is called once per frame
     void Update()
     {
         //     this.transform.position = Vector2.MoveTowards(this.transform.position, 
@@ -73,6 +73,11 @@ public class NewMonoBehaviourScript : MonoBehaviour
             {
                 animator.SetBool("IsAttacking", isAttacking);
             }
+
+            player = collision.GetComponent<PlayerController>();
+            if(player != null){
+                player.TakeHurt(true);
+            }
         }
     }
 
@@ -85,6 +90,15 @@ public class NewMonoBehaviourScript : MonoBehaviour
             {
                 animator.SetBool("IsAttacking", isAttacking);
             }
+
+            player = collision.GetComponent<PlayerController>();
+
+            if(player != null)
+            {
+                player.TakeHurt(false);
+            }
+
+            
         }
     }
     void OnDrawGizmosSelected()

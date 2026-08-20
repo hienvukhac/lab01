@@ -90,6 +90,14 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public void TakeHurt(bool isHurt)
+    {
+        if(anim != null)
+        {
+            anim.SetBool("IsHurt", isHurt);
+        }
+    }
+
     private void OnDrawGizmosSelected()
 {
     if (groundCheck != null)

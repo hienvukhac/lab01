@@ -15,9 +15,9 @@ public class Coin : MonoBehaviour
         col = GetComponent<Collider2D>();
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!other.CompareTag("Player")) return;
+        if (!collision.CompareTag("Player")) return;
         if (!col.enabled) return; 
 
         if (coinFlyEffectPrefab != null)
